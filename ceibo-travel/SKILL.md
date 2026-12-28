@@ -46,7 +46,8 @@ a place, call `user_places_resolve` first; when several places match, ask which 
 
 The connector may also offer tools that save a trip or a tour to the traveler's account. This skill
 is for reading: save only when the traveler asks for it, and confirm the details first. If a save
-fails, do not retry: ask the traveler to check the Ceibo app, in case it was saved.
+fails, do what the error says. Unless it says that nothing was saved, do not retry: ask the traveler
+to check the Ceibo app first.
 
 ## Reading an answer
 
@@ -61,8 +62,8 @@ first and the destination last. In each rule:
 - `entry.requirement.passportValidity`: how long the passport must stay valid. `minimumMonths` is
   counted from `countedFrom` (`entry`, `departure` or `application`); `maxAgeYears` means it was
   issued less than that many years before entry; `area: "schengen"` means entry and departure are
-  those of the whole area. `documentValidity.minimumDays` is the older form in days: use it only
-  when `passportValidity` is absent.
+  those of the whole area. `documentValidity.minimumDays` is the older form in days: use it when
+  `passportValidity.minimumMonths` is absent. An age limit and a minimum in days can apply together.
 - `proofOfFunds`, `returnTicket`, `healthInsurance`, `proofOfAccommodation`: one of
   `required_always_checked`, `required_may_ask`, `recommended`, `not_required_may_ask` or
   `not_required`, each with details and its own source.
@@ -93,9 +94,9 @@ id; a code that comes back `null` is a country you cannot name, so ask.
 How to say it:
 
 - Give the source link with every rule you state, and the check date when there is one.
-- Say plainly when a rule is `unverified` or has no date: "Ceibo has this rule but has not
-  checked it against the official page yet". Do not present it as confirmed, and do not base a
-  recommendation on it without saying so.
+- Say plainly when a rule is `unverified`: "Ceibo has not confirmed this whole rule against an
+  official page". A date or a source on it may back only part of it. Do not present it as
+  confirmed, and do not base a recommendation on it without saying so.
 - Rules are the ones in force today. For a trip months away, tell the traveler to check again
   before leaving.
 - Ceibo does not assess transit visas, long stays, work or study visas, or a traveler's personal

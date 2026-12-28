@@ -33,6 +33,12 @@ The skill holds instructions, not data. It needs one of these:
 
 `SKILL.md` says which clients the connector accepts.
 
+## Before you travel
+
+Some rules have not been verified yet: the `verification` field of each entry rule says whether Ceibo has
+checked it against an official page, and when. This is not legal advice. Before a trip, confirm the rules
+with the official source.
+
 ## License
 
 The text in this repo is under the [MIT License](LICENSE). Use of the Ceibo connector and API is subject to

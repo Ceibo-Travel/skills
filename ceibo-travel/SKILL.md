@@ -10,11 +10,13 @@ metadata:
 
 # Ceibo travel requirements
 
-Ceibo keeps the entry rules of each destination for each passport country: whether a visa, an
-eTA or an eVisa is needed, how long the stay may be, how long the passport must stay valid, which
-documents are accepted, and what a border officer may ask for (funds, return ticket, insurance,
-accommodation). A rule names the official page it came from and, when Ceibo has checked it
-against that page, the date of the check. Not every rule has been checked yet.
+Ceibo keeps entry rules for many pairs of passport country and destination, not for all of them:
+whether a visa, an eTA or an eVisa is needed, how long the stay may be, how long the passport must
+stay valid, which documents are accepted, and what a border officer may ask for (funds, return
+ticket, insurance, accommodation). When Ceibo has no data for a pair, the answer comes back empty
+(`null`, or a 404 in the REST API): that means unknown, not "nothing required". A rule names the
+official page it came from and, when Ceibo has checked it against that page, the date of the check.
+Not every rule has been checked yet.
 
 Use Ceibo for the facts. You do the reasoning and the explaining, and you say which is which.
 
